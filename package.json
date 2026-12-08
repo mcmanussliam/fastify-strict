@@ -1,0 +1,39 @@
+{
+  "name": "fastify-strict",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Fastify plugin for strict, versioned HTTP APIs",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "clean": "node -e \"const fs = require('node:fs'); for (const dir of ['dist', 'build']) fs.rmSync(dir, { recursive: true, force: true })\"",
+    "clean:example": "node -e \"require('node:fs').rmSync('example/dist', { recursive: true, force: true })\"",
+    "build": "npm run --silent clean && tsc -p tsconfig.json",
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test build/test",
+    "example:build": "npm run --silent build && npm run --silent clean:example && tsc -p tsconfig.example.json",
+    "example": "npm run example:build && node example/dist/app.js"
+  },
+  "dependencies": {
+    "@sinclair/typebox": "^0.34.52",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  },
+  "peerDependencies": {
+    "fastify": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "fastify": "^5.12.7",
+    "typescript": "~5.9.3"
+  }
+}
